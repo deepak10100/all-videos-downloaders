@@ -1,0 +1,16 @@
+{
+  "name": "AllVideoSaver — Social Video Downloader",
+  "short_name": "AllVideoSaver",
+  "description": "Fast, ad-free video and MP3 audio downloader for YouTube, Instagram, Facebook, and TikTok in up to 4K quality.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#06070d",
+  "theme_color": "#6366f1",
+  "icons": [
+    {
+      "src": "/og-image.png",
+      "sizes": "1200x630",
+      "type": "image/png"
+    }
+  ]
+}

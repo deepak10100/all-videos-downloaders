@@ -1,0 +1,51 @@
+# ==========================================================================
+# Render.com Blueprint — Complete Production Setup for AllVideoSaver v1.2.2
+# Docs: https://render.com/docs/blueprint-spec
+#
+# Automatically builds the full Docker stack:
+#   - Node.js 22 LTS (yt-dlp JS runtime requirement)
+#   - React/Vite frontend (13 SEO routes + SSR meta + sitemap.xml)
+#   - System FFmpeg (HD/4K merge + universal AAC-LC audio + MP3/M4A)
+#   - yt-dlp[default,curl-cffi] (yt-dlp-ejs + Chrome TLS impersonation)
+#   - Built-in loopback bgutil PO token server v2.0.2 (127.0.0.1:4416)
+# ==========================================================================
+
+services:
+  - type: web
+    name: allvideosaver
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      # Keep bgutil PO token server memory-safe on Render Free Tier (512 MB RAM)
+      - key: POT_MAX_HEAP_MB
+        value: "160"
+      # ------------------------------------------------------------------
+      # Optional secrets to add inside Render Dashboard -> Environment
+      # (never commit cookies or proxy passwords into git!):
+      #
+      # 1) YouTube / Instagram cookies (accepts BOTH Netscape cookies.txt
+      #    AND Cookie-Editor JSON — auto-normalized to Netscape 0600!):
+      #    - Option A (Recommended): Secret Files -> Filename: cookies.txt
+      #      (mounted automatically at /etc/secrets/cookies.txt)
+      #    - Option B: Env var COOKIES_TEXT (paste raw file contents)
+      #    - Option C: Env var COOKIES_BASE64 (base64-encoded cookies.txt)
+      #
+      # 2) Permanent YouTube cloud-IP fix (routes ONLY YouTube via proxy;
+      #    Instagram/Facebook/TikTok remain direct to save bandwidth!):
+      #    - YOUTUBE_PROXY=http://USER:PASS@RESIDENTIAL_PROXY_HOST:PORT
+      #
+      # 3) Custom domain for canonical tags, sitemap.xml & robots.txt:
+      #    - SITE_URL=https://allvideosaver.com
+      #
+      # 4) Ultra-low RAM toggle (saves ~60 MB if merging huge 4K videos):
+      #    - DISABLE_POT_SERVER=1
+      # ------------------------------------------------------------------

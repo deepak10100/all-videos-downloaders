@@ -1,0 +1,17 @@
+{
+  "name": "allvideosaver",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AllVideoSaver — Multi-platform social media video downloader (YouTube, Instagram, Facebook, TikTok) built with React and Node.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "dev": "node -e \"const {spawn}=require('child_process'); const s=spawn('npm',['--prefix','server','run','dev'],{stdio:'inherit',shell:true}); const c=spawn('npm',['--prefix','client','run','dev'],{stdio:'inherit',shell:true}); process.on('SIGINT',()=>{s.kill();c.kill();process.exit();});\"",
+    "build": "npm --prefix client run build",
+    "start": "NODE_ENV=production npm --prefix server start"
+  }
+}
